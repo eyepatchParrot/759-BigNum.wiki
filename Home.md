@@ -38,7 +38,9 @@ Jieru
 ======
 1
 ----
+
 Specifically speaking, I think the most basic deliverable would be an optimized Schonhage-Strassen multiplication implemented using cuFFT, and to compare that against the GMP equivalent. We could scale the integer to different sizes and see how performance differs. If feasible, we could also scale to multiple GPUs and see how well it scales there as well.
+
 2
 ----
 I didn't want to get too detailed in my first description of the project, but I can give a quick explanation of where my head is at. I've included an overview of what I expect to be our end-goal algorithm, but, I think that a great aspect of our project could be to provide an analysis of how each improvement impacts performance. For example, showing how using SSA impacts overall runtime, or showing how structures threads in the n-outputs way improves balance and thereby performance. This means that we can start slow, just grade school multiplication, and slowly add layers of complexity.
