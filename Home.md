@@ -18,6 +18,9 @@ Peter
 
 Multiplication
 ==============
+*171107*
+Consider nails for carries.
+
 Could it be advantageous to put an operand into constant memory, compute all outputs, and then iterate on that? Do a grid-level iteration?
 64/96KB shared memory / MP. 48KB shared memory / block
 
