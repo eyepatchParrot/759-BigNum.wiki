@@ -11,6 +11,9 @@ Ankur
 
 Peter
 ------
+I think that we should lower our goals on algorithmic achievements and focus on getting the constant factors down.
+May also need to re-design benchmark to be able to operate in place to hide overhead of allocation.
+
 11/10 : Addition + Naive Gradeschool
 11/24 : Toom 2 + Carries.
 12/8 : Grade school.
