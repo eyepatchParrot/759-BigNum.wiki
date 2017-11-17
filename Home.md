@@ -12,7 +12,7 @@ Ankur
 Peter
 ------
 I think that we should lower our goals on algorithmic achievements and focus on getting the constant factors down.
-May also need to re-design benchmark to be able to operate in place to hide overhead of allocation.
+May also need to re-design benchmark to be able to operate in place to hide overhead of allocation. I'd like to focus on base case multiplication and associated factors, maybe Ankur can focus on algorithmic improvements?
 
 11/10 : Addition + Naive Gradeschool
 11/24 : Toom 2 + Carries.
