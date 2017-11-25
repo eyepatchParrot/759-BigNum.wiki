@@ -20,3 +20,8 @@ Consider lookup table for some propagate and generate bits to get sum and carry 
 Given an initial condition of propagate and generate bits, I think that they may very well define an output for each unique inputs since the output is a function of the inputs. This should also be independent of the stage. As such, it may be worthwhile to define a lookup table that is indexed by the concatenation of propagate and generate bits. On this GPU, this lookup table could be put into constant memory.
 
 Also consider using Kogge-Stone to accelerate some level of the calculation of the sum bits.
+
+Not willing to pay for space overhead of doing Brent-Kung on the entire addition which would require preserving limb-level propagate and generate, only willing to pay for block-level propagate and generate, so lose a little efficiency.
+
+https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/lect_04.2up.pdf
+Use mixed-radix for Brent-Kung? It seems to me that the limb-wise reduction should work in the general case although I don't have a good intuition for why. If so, massive bitwise parallelism in the reduction. I'm not sure that actually works though. May need to simply do something like a carry-save in each step.
