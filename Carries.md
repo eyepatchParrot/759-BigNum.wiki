@@ -25,3 +25,5 @@ Not willing to pay for space overhead of doing Brent-Kung on the entire addition
 
 https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/lect_04.2up.pdf
 Use mixed-radix for Brent-Kung? It seems to me that the limb-wise reduction should work in the general case although I don't have a good intuition for why. If so, massive bitwise parallelism in the reduction. I'm not sure that actually works though. May need to simply do something like a carry-save in each step.
+
+For each stage of the sweep tree, the density of the outputs doubles. We can only double the density of the elements log(blockDim.x) times. I think that each input element should be determined by k which is a parameter, and the reduction should start out at log(blockDim.x) and decrease exponentially. This means that the sweep device function doesn't need information about how it was loaded in.
