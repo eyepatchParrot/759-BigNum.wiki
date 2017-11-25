@@ -18,3 +18,5 @@ Observe that warps, which have no overhead for synchronization lend themselves w
 
 Consider lookup table for some propagate and generate bits to get sum and carry bits.
 Given an initial condition of propagate and generate bits, I think that they may very well define an output for each unique inputs since the output is a function of the inputs. This should also be independent of the stage. As such, it may be worthwhile to define a lookup table that is indexed by the concatenation of propagate and generate bits. On this GPU, this lookup table could be put into constant memory.
+
+Also consider using Kogge-Stone to accelerate some level of the calculation of the sum bits.
