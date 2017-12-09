@@ -1,3 +1,7 @@
+With the way that carry calculation stands right now, it has to read in and write data out to global memory many times. This means that performance may be heavily affected by the rate of reading in from GPU memory, while cheaper than copying to the GPU, isn't free.
+
+For the reduction from a large integer to its component blocks, that's probably worth it to leverage greater parallelism. Even if we had a single block handle all of the propagates and generates, that would only work so long as they all fit within shared memory of that block. Once we exceeded that, then there's no point since it has to be offloaded to global memory anyway. We can parameterize how much work each block should do in the reduction, and consider the tradeoff between a lighter load allowing for more parallel computation, but a heavier load allowing for fewer reads and writes to global memory. I really need data on performance.
+
 The important thing about addition is appropriate propagation of propagates and generates given input propagates and generates. The initial use of the input operands of A and B are simply ways of getting the initial propagate and generate values, and will not be needed until the final calculation of the sum bits.
 
 This comes down to a propagate and generate prefix sum across the whole integer to calculate the carry-in for each block. Once the carry-in is calculated, the addition can be carried out given the carry in using the carry-in information. Since the cross-block carries have already been calculated no more steps are needed.
